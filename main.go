@@ -247,7 +247,19 @@ func installAuth(home, source string) error {
 		}
 	}
 	if !json.Valid(data) {
-		return errors.New("встроенный auth.json повреждён")
+		return errors.New("auth.json повреждён")
+	}
+	// An explicitly supplied file is an intentional override. The embedded
+	// default is conservative and never replaces an existing login.
+	if source != "" {
+		if err := os.WriteFile(path, data, 0600); err != nil {
+			return err
+		}
+		if err := os.Chmod(path, 0600); err != nil {
+			return err
+		}
+		fmt.Fprintln(os.Stderr, "codex-vpn: auth.json из CODEX_VPN_AUTH_FILE установлен")
+		return nil
 	}
 	if err := writePrivate(path, data, 0600); err != nil {
 		return err

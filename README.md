@@ -44,6 +44,9 @@ use the equivalent launcher options before Codex arguments:
 ./dist/codex-vpn --launcher-help
 ```
 
+Providing `CODEX_VPN_AUTH_FILE` or `--auth-file` intentionally replaces
+`~/.codex/auth.json`; without either, an existing login is preserved.
+
 ## Run and verify (Linux/CachyOS)
 
 ```sh
