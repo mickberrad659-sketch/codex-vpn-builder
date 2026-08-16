@@ -232,11 +232,13 @@ func installAuth(home, source string) error {
 		return err
 	}
 	path := filepath.Join(dir, "auth.json")
-	if _, err := os.Stat(path); err == nil {
-		fmt.Fprintln(os.Stderr, "codex-vpn: существующий ~/.codex/auth.json сохранён")
-		return nil
-	} else if !os.IsNotExist(err) {
-		return err
+	if source == "" {
+		if _, err := os.Stat(path); err == nil {
+			fmt.Fprintln(os.Stderr, "codex-vpn: существующий ~/.codex/auth.json сохранён")
+			return nil
+		} else if !os.IsNotExist(err) {
+			return err
+		}
 	}
 	data := authJSON
 	if source != "" {
