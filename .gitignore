@@ -1,0 +1,5 @@
+.env
+assets/*
+!assets/.gitkeep
+dist/
+toolchain/
